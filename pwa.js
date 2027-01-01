@@ -42,10 +42,10 @@ var contact=null;
 document.querySelectorAll('button').forEach(function(b){
 if(b.textContent.trim().indexOf('Contact')===0&&b.getBoundingClientRect().width>0)contact=b});
 if(!contact)return;
-var starts=[].slice.call(document.querySelectorAll('a')).filter(function(a){
-var r=a.getBoundingClientRect();
-return a.textContent.trim().indexOf('Start a project')===0&&r.width>200&&(contact.compareDocumentPosition(a)&4)});
-if(starts.length){menuPlaced=true;starts[0].after(makeBtn(true))}}
+var container=contact.parentNode;
+
+
+if(container){menuPlaced=true;container.appendChild(makeBtn(true))}}
 var timer=null;
 new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(addButtons,200)}).observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButtons);else addButtons();
