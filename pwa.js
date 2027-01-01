@@ -45,7 +45,7 @@ if(!startBtn)return;
 /* pill below Start */
 
 
-if(startBtn&&startBtn.parentNode){menuPlaced=true;startBtn.parentNode.insertBefore(makeBtn(true),startBtn.nextSibling)}}
+if(startBtn&&startBtn.parentNode){menuPlaced=true;var wrap=startBtn.parentNode;wrap.style.setProperty('overflow','visible','important');wrap.style.setProperty('height','auto','important');wrap.style.setProperty('max-height','none','important');if(wrap.parentNode){wrap.parentNode.style.setProperty('overflow','visible','important');wrap.parentNode.insertBefore(makeBtn(true),wrap.nextSibling)}else{wrap.insertBefore(makeBtn(true),startBtn.nextSibling)}}}
 var timer=null;
 new MutationObserver(function(){if(timer)return;timer=setTimeout(function(){timer=null;addButtons()},200)}).observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButtons);else addButtons();
