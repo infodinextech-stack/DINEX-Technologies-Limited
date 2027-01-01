@@ -40,7 +40,7 @@ if(nav.querySelector('a')&&!nav.querySelector('.dinex-install'))nav.appendChild(
 if(menuPlaced&&document.querySelector('.dinex-install-menu'))return;menuPlaced=false;
 var startBtn=null;
 document.querySelectorAll('a').forEach(function(b){
-if(!startBtn&&b.textContent.trim().indexOf('Start a project')===0)startBtn=b});
+if(!startBtn&&b.textContent.trim().indexOf('Start a project')===0&&!b.closest('main'))startBtn=b});
 if(!startBtn)return;
 /* pill below Start */
 
