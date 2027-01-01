@@ -47,6 +47,6 @@ if(!startBtn)return;
 
 if(startBtn&&startBtn.parentNode){menuPlaced=true;var wrap=startBtn.parentNode;wrap.style.setProperty('overflow','visible','important');wrap.style.setProperty('height','auto','important');wrap.style.setProperty('max-height','none','important');if(wrap.parentNode){wrap.parentNode.style.setProperty('overflow','visible','important');wrap.parentNode.style.setProperty('height','auto','important');wrap.parentNode.style.setProperty('max-height','none','important');wrap.style.setProperty('flex-wrap','wrap','important');startBtn.after(makeBtn(true))}else{wrap.insertBefore(makeBtn(true),startBtn.nextSibling)}}}
 var timer=null;
-new MutationObserver(function(){addButtons()}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('click',function(){addButtons()},false);
+new MutationObserver(function(){addButtons()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});document.addEventListener('click',function(){requestAnimationFrame(addButtons)},true);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButtons);else addButtons();
 })();
