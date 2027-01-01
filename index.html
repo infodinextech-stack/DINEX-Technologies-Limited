@@ -145,7 +145,7 @@ dialog{border:0;max-width:720px;width:92%;padding:0;box-shadow:0 20px 60px #0008
 .mfoot{display:flex;gap:24px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--l);padding:18px 0 28px;font-size:14.5px;color:var(--m)}.mfoot .btn{margin-inline-start:auto;color:#fff;padding:10px 20px;font-size:14px}.mfoot a:hover{color:var(--b)}
 .bk{display:inline-block;color:#a9bdf0;font-size:14px;margin-bottom:12px;cursor:pointer}.bk:hover{color:#fff}.ph .crumb{display:inline;margin-inline-start:14px}
 .sc{background:var(--g);padding:34px 0;border-bottom:1px solid var(--l)}.scb{display:flex;gap:22px;justify-content:center;align-items:flex-end}.scb img{height:360px;border:5px solid var(--n);border-radius:26px;box-shadow:0 14px 34px #00114133;background:#fff}.scb.wide img{height:auto;max-width:min(760px,100%);border-width:6px 6px 6px;border-radius:12px}
-.ci{height:220px;display:flex;gap:10px;justify-content:center;align-items:center;background:linear-gradient(135deg,#eef3fb,#dbe7fb)}.ci img{height:190px;border:3px solid var(--n);border-radius:16px;background:#fff}.ci.wide img{height:auto;width:86%;border-radius:8px}
+.ci{height:220px;display:flex;gap:10px;justify-content:center;align-items:center;background:linear-gradient(135deg,#eef3fb,#dbe7fb)}.ci img{height:190px;border:3px solid var(--n);border-radius:16px;background:#fff}.ci.wide{background:#eef4fb}.ci.wide img{height:100%;width:100%;object-fit:contain;border-radius:8px}
 .plg{display:block;height:52px;margin:0 auto 14px}.info .lgx{padding:18px;text-align:center;border-bottom:1px solid var(--l)}
 .wiki{grid-template-columns:1fr 290px}.info img.pf{max-height:330px;object-fit:cover;object-position:top}
 .lead.sec{background:var(--g);padding:72px 0}.leadg{display:grid;grid-template-columns:.9fr 1.3fr;gap:56px;align-items:start}.lv .th{height:170px;margin-bottom:24px}.lv h2{font-size:30px}.lv p{color:var(--m);margin-bottom:12px}
@@ -600,7 +600,7 @@ const BG=[["#001141","#0043ce"],["#001141","#0f62fe"],["#0043ce","#4589ff"],["#0
 function art(k){const [t,n]=String(k).split(":"),b=BG[(+n||0)%5];let st="";for(let i=0;i<8;i++)st+=`<rect x='0' y='${i*30}' width='400' height='9' fill='#fff' opacity='.05'/>`;
  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${b[0]}'/><stop offset='1' stop-color='${b[1]}'/></linearGradient></defs><rect width='400' height='220' fill='url(#g)'/>${st}${SC[t]||SC.globe}</svg>`)}")`}
 function paint(){$$(".th[data-a]").forEach(e=>{const k=e.dataset.a;e.style.backgroundImage=IMG[k]?`url(${IMG[k]})`:art(k)})}
-IM.l_labib="/labib-logo.jpg";IM.s_labib="/labib-banner.jpg";const S=[
+IM.l_labib="/labib-logo.jpg";IM.s_labib="/labib-showcase.jpg";const S=[
 {id:"dinsgo",lg:"l_dins",n:"DinsGo",tag:"Public services · Europe",im:"s_dins",url:"https://dinsgo.netlify.app",
  intro:"A mobile-first guide that helps students and newcomers use everyday services in Europe, step by step.",
  facts:[["Audience","Students and newcomers in Europe"],["Languages","Bangla, English, European"],["Type","Installable web app"],["Hosting","Netlify"],["Status","Live"]],
@@ -878,11 +878,11 @@ async function nxLoad(){if(NX.busy)return;NX.busy=true;setUp("Updating…");
 const flash=(b,t)=>{const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;b.classList.add("ok");clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o;b.classList.remove("ok")},1800)};
 const copyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;opacity:0";document.body.append(x);x.select();const ok=document.execCommand("copy");x.remove();return ok}catch(e2){return false}}};
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-sh]");if(!b)return;e.preventDefault();e.stopPropagation();
- const id=b.dataset.id,it=LIVE[id]||LIVEB[bid(id)]||{},u=await shortShare(it),k=b.dataset.sh,E=encodeURIComponent,t=it.title||"";
- if(k=="cp"){flash(b,(await copyTxt(u))?"Link copied ✓":"Copy failed");return}
+ const id=b.dataset.id,it=LIVE[id]||LIVEB[bid(id)]||{},k=b.dataset.sh,E=encodeURIComponent,t=it.title||"";const win=(k==="fb"||k==="wa"||k==="x")?window.open("about:blank","_blank"):null;if(win){try{win.document.write("Opening share…")}catch(e){}}const u=await shortShare(it);
+ if(k=="cp"){const ok=await copyTxt(u);flash(b,ok?"Link copied ✓":"Copy link below");if(!ok)prompt("Copy this link:",u);return}
  if(k=="nt"){try{await navigator.share({title:t,text:t,url:u})}catch(x){}return}
  const w={fb:"https://www.facebook.com/sharer/sharer.php?u="+E(u),wa:"https://wa.me/?text="+E((t?t+" — ":"")+u),x:"https://twitter.com/intent/tweet?text="+E(t)+"&url="+E(u)};
- if(w[k])window.open(w[k],"_blank","noopener,noreferrer")},true);
+ if(w[k]){if(win)win.location=w[k];else location.href=w[k]}},true);
 document.addEventListener("click",e=>{if(e.target.closest("[data-rf]")){e.preventDefault();nxLoad()}});
 const shBtns=(id,cls)=>`<button type="button" class="${cls}" data-sh="cp" data-id="${id}">Copy link</button><button type="button" class="${cls}" data-sh="fb" data-id="${id}">Facebook</button><button type="button" class="${cls}" data-sh="wa" data-id="${id}">WhatsApp</button><button type="button" class="${cls}" data-sh="x" data-id="${id}">X</button>${navigator.share?`<button type="button" class="${cls}" data-sh="nt" data-id="${id}">Share…</button>`:""}`;
 
