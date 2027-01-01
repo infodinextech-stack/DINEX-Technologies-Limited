@@ -37,7 +37,7 @@ var menuPlaced=false;
 function addButtons(){
 document.querySelectorAll('header nav, nav').forEach(function(nav){
 if(nav.querySelector('a')&&!nav.querySelector('.dinex-install'))nav.appendChild(makeBtn(false))});
-if(menuPlaced)return;
+if(menuPlaced&&document.querySelector('.dinex-install-menu'))return;menuPlaced=false;
 var startBtn=null;
 document.querySelectorAll('a').forEach(function(b){
 if(!startBtn&&b.textContent.trim().indexOf('Start a project')===0&&!b.closest('main')&&b.getBoundingClientRect().width>150)startBtn=b});
