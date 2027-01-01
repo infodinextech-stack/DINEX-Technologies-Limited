@@ -38,11 +38,11 @@ function addButtons(){
 document.querySelectorAll('header nav, nav').forEach(function(nav){
 if(nav.querySelector('a')&&!nav.querySelector('.dinex-install'))nav.appendChild(makeBtn(false))});
 if(menuPlaced)return;
-var contact=null;
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.trim().indexOf('Contact')===0&&b.getBoundingClientRect().width>0)contact=b});
-if(!contact)return;
-var node=contact,startBtn=null;for(var i=0;i<6&&node&&!startBtn;i++){node=node.parentNode;if(!node||!node.children)break;for(var j=0;j<node.children.length;j++){var ch=node.children[j];if(ch.tagName==='A'&&ch.textContent.trim().indexOf('Start a project')===0){startBtn=ch;break}}}
+var startBtn=null;
+document.querySelectorAll('a').forEach(function(b){
+if(!startBtn&&b.textContent.trim().indexOf('Start a project')===0)startBtn=b});
+if(!startBtn)return;
+/* pill below Start */
 
 
 if(startBtn&&startBtn.parentNode){menuPlaced=true;startBtn.parentNode.insertBefore(makeBtn(true),startBtn.nextSibling)}}
