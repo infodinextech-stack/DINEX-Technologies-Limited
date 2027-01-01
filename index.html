@@ -805,7 +805,7 @@ const LIVE={},LIVEB={};
 const bid=id=>String(id).split(".")[0];
 const sid=it=>"story-"+SRC[it.s].c+"-"+b64(norm(it.link))+(it.title?"."+b64(it.title.slice(0,70)):"");
 const baseUrl=()=>location.origin&&location.origin!=="null"?location.origin+location.pathname:location.href.split("#")[0];
-const storyLink=id=>baseUrl()+"#"+id;
+const storyLink=id=>baseUrl()+"#"+id;const shareUrl=it=>{if(!it||!it.title)return storyLink(it&&it.id||"");const p=new URLSearchParams();p.set("t",it.title);if(it.desc)p.set("d",it.desc.slice(0,220));if(it.img)p.set("i",it.img);if(it.link)p.set("u",it.link);const sn=(SRC[it.s]&&SRC[it.s].n)||"";if(sn)p.set("s",sn);if(it.ts)p.set("ts",String(it.ts));if(it.cats&&it.cats[0])p.set("c",it.cats[0]);return location.origin+"/share?"+p.toString()};
 
 /* fetching */
 const xmlItems=x=>[...x.getElementsByTagName("item")].map(i=>{const g=n=>{const e=i.getElementsByTagName(n)[0];return e?e.textContent.trim():""};
@@ -878,7 +878,7 @@ async function nxLoad(){if(NX.busy)return;NX.busy=true;setUp("Updating…");
 const flash=(b,t)=>{const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;b.classList.add("ok");clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o;b.classList.remove("ok")},1800)};
 const copyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;opacity:0";document.body.append(x);x.select();const ok=document.execCommand("copy");x.remove();return ok}catch(e2){return false}}};
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-sh]");if(!b)return;e.preventDefault();e.stopPropagation();
- const id=b.dataset.id,it=LIVE[id]||LIVEB[bid(id)]||{},u=storyLink(id),k=b.dataset.sh,E=encodeURIComponent,t=it.title||"";
+ const id=b.dataset.id,it=LIVE[id]||LIVEB[bid(id)]||{},u=shareUrl(it),k=b.dataset.sh,E=encodeURIComponent,t=it.title||"";
  if(k=="cp"){flash(b,(await copyTxt(u))?"Link copied ✓":"Copy failed");return}
  if(k=="nt"){try{await navigator.share({title:t,text:t,url:u})}catch(x){}return}
  const w={fb:"https://www.facebook.com/sharer/sharer.php?u="+E(u),wa:"https://wa.me/?text="+E((t?t+" — ":"")+u),x:"https://twitter.com/intent/tweet?text="+E(t)+"&url="+E(u)};
