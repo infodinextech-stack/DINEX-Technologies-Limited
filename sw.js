@@ -1,6 +1,6 @@
 /* DINEX service worker: lets the site install as an app and open offline.
    Pages are fetched fresh when online, so every new deploy shows up right away. */
-const V="dinex-v30",ROOT=self.registration.scope,
+const V="dinex-v31",ROOT=self.registration.scope,
 SHELL=[ROOT,ROOT+"manifest.json",ROOT+"icon-192.png",ROOT+"icon-512.png",ROOT+"apple-touch-icon.png"];
 /* a missing file no longer blocks installation: each item is cached on its own */
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
