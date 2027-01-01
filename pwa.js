@@ -45,7 +45,7 @@ if(!startBtn)return;
 /* pill below Start */
 
 
-if(startBtn&&startBtn.parentNode){menuPlaced=true;var wrap=startBtn.parentNode;wrap.style.setProperty('overflow','visible','important');wrap.style.setProperty('height','auto','important');wrap.style.setProperty('max-height','none','important');if(wrap.parentNode){wrap.parentNode.style.setProperty('overflow','visible','important');wrap.parentNode.appendChild(makeBtn(true))}else{wrap.insertBefore(makeBtn(true),startBtn.nextSibling)}}}
+if(startBtn&&startBtn.parentNode){menuPlaced=true;var wrap=startBtn.parentNode;wrap.style.setProperty('overflow','visible','important');wrap.style.setProperty('height','auto','important');wrap.style.setProperty('max-height','none','important');if(wrap.parentNode){wrap.parentNode.style.setProperty('overflow','visible','important');startBtn.after(makeBtn(true))}else{wrap.insertBefore(makeBtn(true),startBtn.nextSibling)}}}
 var timer=null;
 new MutationObserver(function(){addButtons()}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('click',function(){addButtons()},false);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButtons);else addButtons();
