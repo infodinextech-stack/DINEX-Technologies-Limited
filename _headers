@@ -9,3 +9,10 @@
   Service-Worker-Allowed: /
 
 
+
+/DINEX.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="DINEX.apk"
+
+
+
